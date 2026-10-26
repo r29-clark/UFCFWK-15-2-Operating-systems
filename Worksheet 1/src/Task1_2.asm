@@ -8,9 +8,9 @@ segment .data
     msg4 db " is: ", 0
 
 segment .bss
-    integer1 resd 1
-    integer2 resd 1
-    result   resd 1
+    integer1 resd 1 ; creates space for the first integer
+    integer2 resd 1 ; creates a space for the second integer
+    result   resd 1 ; space for the sum
 
 segment .text
 global asm_main
@@ -35,7 +35,7 @@ asm_main:
     add eax, [integer2]
     mov [result], eax
 
-    ; Print the calculation
+    ; Print the result
     mov eax, msg2
     call print_string
 
