@@ -2,7 +2,7 @@ Task 1 -  Adding two integers together.
 
 How the code works:
 
-The program stores two different variables in the memory, the program then loads the first integer into the EAX, adds the second integer and then displays the results using print_int.
+The program stores two integers in memory. It loads the first integer into the EAX register, adds the second integer to it and stores the result in memory. The program then displays the calculated answer using the print_int function.
 
 Source Code:
 
@@ -35,11 +35,13 @@ The Program ran successfully. The expected result was 21.
 
 ![alt text](Adding two integers together.png)
 
-Task 1_2 - Specifying two integers and adding them together.
+Task 1.2 - Specifying two integers and adding them together.
 
 How the code works:
 
-The code first defines the messages to ask the user to enter numbers, the program then reserves the memory for the numbers. The program starts, asks for the first integer and then asks for the second integer, the program then calculates the sum. Once the calculation is complete the program prints the result.
+The code defines messages that will be displayed to the user and reserves the memory for the integers, it then asks the user to enter the first integer and then the second integer. The read_int function reads the numbers and stores them in memory.
+
+Once both numbers have been entered the program loads the integers into the EAX, the result is then stored in memory and displayed.
 
 Source Code:
 
@@ -117,7 +119,7 @@ The program first displays the prompt to ask the user to enter their name, it us
 
 The program asks the user to enter a number for the amount of times that a message should be displayed. The read_int function reads the integer that is entered by the user which is stored in the memory allocation.
 
-Input validation: The program uses the cmp instruction to make sure that the entered number does not exceed the maximum permitted messages.
+Input validation: The program uses the cmp to check that the number entered is within the range of 51 to 99, if the number is not in the range then the program jumps to the invalid count section to display an error.
 
 examples include:
 
@@ -219,3 +221,103 @@ Evidence:
 ![alt text](75Messages.png)
 ![alt text](50Messages.png)
 ![alt text](100Messages.png)
+
+Task 2.2 - Finding the sum of an array
+
+How the code works:
+
+The program creates an array which has 100 different integer elements. the program then uses a loop to initialise. A second loop accesses the numbers and adds them together while storing them into the EBX register. Once all the elements of the array have been added, the result is stored in the memory and printed using the print_int function.
+
+Expected Result: 
+
+The program is expected to output:
+
+The sum of numbers 1 to 100 is: 5050
+
+Source Code:
+
+%include "asm_io.inc"
+
+segment .data
+    msg_result db "The sum of numbers 1 to 100 is: ", 0
+
+segment .bss
+    array resd 100
+    total resd 1
+
+segment .text
+global asm_main
+
+asm_main:
+    pusha
+
+    ; Initialise the array with the numbers provided
+    mov ecx, 100
+    mov esi, 0
+    mov eax, 1
+
+fill_array:
+    mov [array + esi*4], eax
+    inc eax
+    inc esi
+    loop fill_array
+
+    ; add the array together
+    mov ecx, 100
+    mov esi, 0
+    xor ebx, ebx
+
+sum_array:
+    add ebx, [array + esi*4]
+    inc esi
+    loop sum_array
+
+    ; Store the number
+    mov [total], ebx
+
+    ; Display the result of the program
+    mov eax, msg_result
+    call print_string
+
+    mov eax, [total]
+    call print_int
+    call print_nl
+
+    popa
+    mov eax, 0
+    ret
+
+Evidence:
+
+![alt text](summinganarray.png)
+
+Task 2.3 - Finding the sum of a selected range from an array
+
+How the code works:
+
+The program creates an array containing the 100 integers similar to task 2.2, The user is then asked to enter a number that is within the range. Once the input has been accepted the program begins calculating the elements that need to be added. the loop then begins to access the selcted elements and adds them together which is stored in the ebx register.
+
+The program then displays the sum using print_int. If the user enters an incorrect number thats outside of the range an error message will be displayed.
+
+Testing:
+
+The program was tested using these different ranges:
+Numbers from 10 to 20 print the result of 165.
+Numbers 1 to 100 to produce a result of 5050.
+Some form of invalid range.
+A number outside the permitted range.
+
+Evidence:
+
+![alt text](165.png)
+![alt text](1-100.png)
+![alt text](invalid.png)
+![alt text](permitted.png)
+
+Task 3 - Makefile
+
+How the MakeFile works: 
+
+The Makefile automates the process of compiling and linking the assembly programs. It contains separate targets for building each executable program from Tasks 1 and 2. The default all target allows all programs to be built using a single make command, rather than having to manually enter the compilation commands for each program.
+
+![alt text](task3.png)

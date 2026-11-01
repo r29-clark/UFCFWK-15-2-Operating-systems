@@ -15,7 +15,6 @@ global asm_main
 
 asm_main:
     pusha
-
     ; Ask for the user's name
     mov eax, msg_name
     call print_string

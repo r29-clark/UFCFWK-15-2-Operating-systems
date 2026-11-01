@@ -2,27 +2,27 @@
 %include "asm_io.inc"
 
 segment .data
-    msg1 db "Enter a number: ", 0
+    msg1 db "Enter a number: ", 0 ; Creates messages, 0 marks the end of the string
     msg2 db "The sum of ", 0
     msg3 db " and ", 0
     msg4 db " is: ", 0
 
-segment .bss
+segment .bss ; Reserves the memory for values without initial values
     integer1 resd 1 ; creates space for the first integer
     integer2 resd 1 ; creates a space for the second integer
     result   resd 1 ; space for the sum
 
-segment .text
+segment .text ; Tells the program that these are the actual program functions
 global asm_main
 
 asm_main:
     pusha
 
     ; Ask for the first integer
-    mov eax, msg1
-    call print_string
-    call read_int
-    mov [integer1], eax
+    mov eax, msg1 ; loads the address of the first message to the EAX
+    call print_string ;displays the message for user interaction
+    call read_int  ;stores the integer into the EAX
+    mov [integer1], eax 
 
     ; Ask for the second integer
     mov eax, msg1
